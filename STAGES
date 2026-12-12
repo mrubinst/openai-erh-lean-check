@@ -36,3 +36,7 @@
 2026-12-12T21:18:17Z cpu152 kernel lean4lean FAILED rc=1 88s: Command exited with non-zero status 1
 2026-12-12T21:18:23Z cpu152 kernel conleche ok 94s
 2026-12-12T21:19:17Z cpu152 lean4lean 0048ed71 (targets Lean v4.34.0) build begin with v4.34.1
+2026-12-12T21:20:19Z cpu152 lean4lean 0048ed71 build rc=0
+2026-12-12T21:21:28Z cpu152 comparator ExtendedRiemannHypothesis ok: Your solution is okay!
+2026-12-12T21:21:28Z cpu152 comparator HeckeArtin begin (lake env comparator ComparatorChallenges/HeckeArtin.json; sandbox: landrun)
+2026-12-12T21:21:32Z cpu152 kernel lean4lean34 begin (lean4lean --fresh OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures)

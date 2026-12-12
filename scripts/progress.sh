@@ -10,7 +10,7 @@ echo "load=$(cut -d" " -f1 /proc/loadavg)"
 echo "now=$(date -u +"%Y-%m-%d %H:%M UTC")"
 for f in $L/kv/*; do [ -f "$f" ] && echo "$(basename $f)=$(head -1 $f)"; done
 # kernels on the export, comparator
-for k in lean paranoid lean4lean nanoda conleche conron; do
+for k in lean paranoid lean4lean lean4lean34 nanoda conleche conron; do
   s=$(cat /u/mrubinst/oaierh/kernels/$k.status 2>/dev/null); set -- $s
   case "$1" in ok) v="passed ($2 s)";; FAIL) v="FAILED (exit code $2, after $3 s)";; running) v="running";; *) v="not started";; esac
   echo "k_$k=$v"

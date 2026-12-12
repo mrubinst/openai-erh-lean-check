@@ -7,3 +7,7 @@ Build completed successfully (8924 jobs).
 Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis, OAI.NumberTheory.GRH.generalized_riemann_hypothesis, OAI.NumberTheory.ERH.extended_riemann_hypothesis, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.ExtendedRiemannHypothesis
 Building OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
 Build completed successfully (10004 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis, OAI.NumberTheory.GRH.generalized_riemann_hypothesis, OAI.NumberTheory.ERH.extended_riemann_hypothesis, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

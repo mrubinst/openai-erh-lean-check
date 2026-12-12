@@ -1,0 +1,5 @@
+Building ComparatorChallenges.HeckeArtin
+⚠ [8924/8924] Replayed ComparatorChallenges.HeckeArtin
+warning: ComparatorChallenges/HeckeArtin.lean:66:8: declaration uses `sorry`
+warning: ComparatorChallenges/HeckeArtin.lean:102:8: declaration uses `sorry`
+Build completed successfully (8924 jobs).
