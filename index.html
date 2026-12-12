@@ -50,21 +50,23 @@ pre code{background:none;padding:0}
 .log time{font-family:ui-monospace,Menlo,monospace;font-size:.82em;color:var(--muted);margin-right:.5em}
 footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
 @media (max-width:560px){ .steps td:first-child{width:auto} .kv{grid-template-columns:1fr} }
+
+table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border-top:1px solid #ddd;padding:.3em .7em .3em 0;vertical-align:top}table.k td:first-child{white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
 
 <h1>An independent check of the Lean proof of the extended Riemann hypothesis in openai/math</h1>
-<p class="sub">Checking the Lean 4 formalization released by OpenAI on 12 December 2026 (repository <a href="https://github.com/openai/math">openai/math</a>, family 384). The check is in progress; this page reports only our own runs. Last updated 2026-12-12 21:18 UTC.</p>
+<p class="sub">Checking the Lean 4 formalization released by OpenAI on 12 December 2026 (repository <a href="https://github.com/openai/math">openai/math</a>, family 384). The check is in progress; this page reports only our own runs. Last updated 2026-12-12 21:19 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/openai-erh-lean-check">GitHub repository</a> (scripts, logs and the source of this page) &middot; our earlier check of the Alp&ouml;ge&ndash;Claude proof: <a href="https://mrubinst.github.io/grh-lean-verification/">grh-lean-verification</a></p>
 
 <div class="box status">
   <span class="badge wait">In progress</span>
   <div>
-    <strong>Where things stand.</strong> All 1083 modules compile with no errors, and <code>#print axioms</code> reports only the three standard axioms for the five theorems. The kernel replay of every module and the comparator are running. The independent kernels come next.
+    <strong>Where things stand.</strong> All 1083 modules compile with no errors; <code>#print axioms</code> reports only the three standard axioms; the kernel replay accepted every module; and the independent kernels nanoda, con-ron and con-leche accepted the exported proof. Still running: the comparator and two more kernels. One checker (lean4lean) could not be run in the version at hand and is being rebuilt.
     
-    <div style="font-size:.9rem;color:var(--muted)">Kernel replay: 1083 of 1083 modules accepted, 0 rejected (at 2026-12-12 21:18 UTC).</div>
+    <div style="font-size:.9rem;color:var(--muted)">Comparator: running since 21:01 UTC. Last update 2026-12-12 21:19 UTC.</div>
   </div>
 </div>
 
@@ -84,12 +86,12 @@ footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
 <div class="how"><strong>1083 of 1083 modules compiled, 0 errors</strong>, with Lean v4.34.1 against Mathlib's prebuilt cache. <code>lake build</code> took 7 min 28 s of wall time on 160 cores; finished 2026-12-12 21:01:47 UTC.</div></td></tr>
 <tr><td><span class="badge ok">Done</span></td><td><div class="what"><code>#print axioms</code> for the five theorems</div>
 <div class="how">Each of the five theorems, and the internal theorem <code>dedekindZeta_criticalLine</code> from which they follow, depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. No <code>sorryAx</code>, nothing else. Full output: <a href="our_axioms.out">our_axioms.out</a>, produced by <a href="scripts/OurAxioms.lean">OurAxioms.lean</a>. The same file prints the types of the proved theorems; they agree with the statements below.</div></td></tr>
-<tr><td><span class="badge wait">Running</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
-<div class="how">For each of the 1083 modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced. So far 1083 of 1083 modules accepted, 0 rejected.</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
+<div class="how">For each of the 1083 modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced. <strong>1083 of 1083 modules accepted, 0 rejected.</strong> Finished 2026-12-12 21:16:37 UTC (15 minutes, 40 modules at a time).</div></td></tr>
 <tr><td><span class="badge wait">Running</span></td><td><div class="what">Comparator</div>
-<div class="how">The <a href="https://github.com/leanprover/comparator">comparator</a> exports each theorem with everything it depends on, checks that the statement proved is the statement in the challenge file, that no axiom beyond the three is used, and runs the Lean kernel on the export. We run it on the two configuration files shipped in the repository.</div></td></tr>
-<tr><td><span class="badge wait">To do</span></td><td><div class="what">Independent kernels on the export</div>
-<div class="how">The same export checked by kernels written independently of Lean's (nanoda, in Rust, and others as available for this Lean version).</div></td></tr>
+<div class="how">The <a href="https://github.com/leanprover/comparator">comparator</a> exports each theorem with everything it depends on, checks that the statement proved is the statement in the challenge file, that no axiom beyond the three is used, and runs the Lean kernel on the export. We run it on the two configuration files shipped in the repository. <strong>Status:</strong> <code>ExtendedRiemannHypothesis.json</code> (RH, GRH, ERH): running since 21:01 UTC; <code>HeckeArtin.json</code>: not started. The sandbox (landrun) started without error on this machine; the kernel here supports Landlock ABI v4, so the file-system restrictions are enforced and some newer network and signal restrictions are not (landrun prints a warning to that effect).</div></td></tr>
+<tr><td><span class="badge wait">Running</span></td><td><div class="what">Independent kernels on the export</div>
+<div class="how">The six theorems (the five above and <code>dedekindZeta_criticalLine</code>) with everything they depend on were exported by <code>lean4export</code> (commit 076e8e57, the one comparator uses for this Lean version): 25,802,371 lines, 1.4&nbsp;GB, sha256 <span class="mono">b24ae313811cf4b85abade55d64481d6728573739c75a60556fdc5784c58fc5a</span>. The export was then read by the checkers shipped with the Lean v4.35.0 toolchain, each of which re-checks every declaration with its own implementation of the type theory and allows only the three axioms.<table class="k"><tr><td>nanoda (Rust)</td><td>passed (60 s)</td></tr><tr><td>con-ron</td><td>passed (43 s); accepted 133,158 declarations</td></tr><tr><td>con-leche</td><td>passed (94 s); accepted 133,158 declarations</td></tr><tr><td>Lean kernel on the export (<code>leanchecker --from-export</code>)</td><td>running</td></tr><tr><td>Lean kernel, paranoid build</td><td>running</td></tr><tr><td>lean4lean (v4.35.0 build)</td><td>did not run: it stopped at the primitive <code>Nat.mod</code> with &ldquo;unknown constant <code>Decidable.intro</code>&rdquo;. That constant exists in Lean 4.35 and not in Lean 4.34, which this proof uses, so this build of lean4lean cannot read a 4.34 export. This says nothing about the proof. We are building the lean4lean release for Lean 4.34 to run instead.</td></tr></table>Logs: <a href="https://github.com/mrubinst/openai-erh-lean-check/tree/main/kernels">kernels/</a>.</div></td></tr>
 </table>
 
 <h2 id="statements">What exactly is claimed</h2>
@@ -131,6 +133,8 @@ theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :
 
 <h2>Log</h2>
 <ul class="log" id="log">
+<li><time>2026-12-12 21:18 UTC</time>Independent kernels on the export: con-ron passed (43 s, 133,158 declarations), nanoda passed (60 s), con-leche passed (94 s). lean4lean (the v4.35.0 build) stopped with &ldquo;unknown constant <code>Decidable.intro</code>&rdquo;: a version mismatch between that build and Lean 4.34, not a finding about the proof. Building lean4lean for Lean 4.34.</li>
+<li><time>2026-12-12 21:16 UTC</time>Kernel replay finished: 1,083 of 1,083 modules accepted. Export of the six theorems written (25.8 million lines, 1.4 GB).</li>
 <li><time>2026-12-12 21:02 UTC</time><code>#print axioms</code>: all five theorems depend only on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>. Kernel replay and comparator started.</li>
 <li><time>2026-12-12 21:01 UTC</time>Compile finished: 1,083 of 1,083 modules, 0 errors, 7 min 28 s.</li>
 <li><time>2026-12-12 20:54 UTC</time>The first download of Mathlib's cache failed while unpacking (our limit on open files was too low). Raised the limit and started again; the build follows.</li>
@@ -178,6 +182,7 @@ theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :
 2026-12-12T21:17:49Z cpu152 kernel nanoda ok 60s
 2026-12-12T21:18:17Z cpu152 kernel lean4lean FAILED rc=1 88s: Command exited with non-zero status 1
 2026-12-12T21:18:23Z cpu152 kernel conleche ok 94s
+2026-12-12T21:19:17Z cpu152 lean4lean 0048ed71 (targets Lean v4.34.0) build begin with v4.34.1
 </code></pre>
 
 <footer>

@@ -8,9 +8,9 @@
   "wait",
   "In progress"
  ],
- "where": "All {{total}} modules compile with no errors, and <code>#print axioms</code> reports only the three standard axioms for the five theorems. The kernel replay of every module and the comparator are running. The independent kernels come next.",
+ "where": "All {{total}} modules compile with no errors; <code>#print axioms</code> reports only the three standard axioms; the kernel replay accepted every module; and the independent kernels nanoda, con-ron and con-leche accepted the exported proof. Still running: the comparator and two more kernels. One checker (lean4lean) could not be run in the version at hand and is being rebuilt.",
  "pct": null,
- "note": "Kernel replay: {{replay_ok}} of {{total}} modules accepted, {{replay_bad}} rejected (at {{now}}).",
+ "note": "Comparator: {{cmp_ExtendedRiemannHypothesis}}. Last update {{now}}.",
  "checklist": [
   {
    "status": "done",
@@ -48,22 +48,30 @@
    "how": "Each of the five theorems, and the internal theorem <code>dedekindZeta_criticalLine</code> from which they follow, depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. No <code>sorryAx</code>, nothing else. Full output: <a href=\"our_axioms.out\">our_axioms.out</a>, produced by <a href=\"scripts/OurAxioms.lean\">OurAxioms.lean</a>. The same file prints the types of the proved theorems; they agree with the statements below."
   },
   {
-   "status": "run",
+   "status": "done",
    "what": "Kernel replay of every module (<code>leanchecker</code>)",
-   "how": "For each of the {{total}} modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced. So far {{replay_ok}} of {{total}} modules accepted, {{replay_bad}} rejected."
+   "how": "For each of the {{total}} modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced. <strong>{{replay_ok}} of {{total}} modules accepted, {{replay_bad}} rejected.</strong> Finished 2026-12-12 21:16:37 UTC (15 minutes, 40 modules at a time)."
   },
   {
    "status": "run",
    "what": "Comparator",
-   "how": "The <a href=\"https://github.com/leanprover/comparator\">comparator</a> exports each theorem with everything it depends on, checks that the statement proved is the statement in the challenge file, that no axiom beyond the three is used, and runs the Lean kernel on the export. We run it on the two configuration files shipped in the repository."
+   "how": "The <a href=\"https://github.com/leanprover/comparator\">comparator</a> exports each theorem with everything it depends on, checks that the statement proved is the statement in the challenge file, that no axiom beyond the three is used, and runs the Lean kernel on the export. We run it on the two configuration files shipped in the repository. <strong>Status:</strong> <code>ExtendedRiemannHypothesis.json</code> (RH, GRH, ERH): {{cmp_ExtendedRiemannHypothesis}}; <code>HeckeArtin.json</code>: {{cmp_HeckeArtin}}. The sandbox (landrun) started without error on this machine; the kernel here supports Landlock ABI v4, so the file-system restrictions are enforced and some newer network and signal restrictions are not (landrun prints a warning to that effect)."
   },
   {
-   "status": "todo",
+   "status": "run",
    "what": "Independent kernels on the export",
-   "how": "The same export checked by kernels written independently of Lean's (nanoda, in Rust, and others as available for this Lean version)."
+   "how": "The six theorems (the five above and <code>dedekindZeta_criticalLine</code>) with everything they depend on were exported by <code>lean4export</code> (commit 076e8e57, the one comparator uses for this Lean version): 25,802,371 lines, 1.4&nbsp;GB, sha256 <span class=\"mono\">b24ae313811cf4b85abade55d64481d6728573739c75a60556fdc5784c58fc5a</span>. The export was then read by the checkers shipped with the Lean v4.35.0 toolchain, each of which re-checks every declaration with its own implementation of the type theory and allows only the three axioms.<table class=\"k\"><tr><td>nanoda (Rust)</td><td>{{k_nanoda}}</td></tr><tr><td>con-ron</td><td>{{k_conron}}; accepted 133,158 declarations</td></tr><tr><td>con-leche</td><td>{{k_conleche}}; accepted 133,158 declarations</td></tr><tr><td>Lean kernel on the export (<code>leanchecker --from-export</code>)</td><td>{{k_lean}}</td></tr><tr><td>Lean kernel, paranoid build</td><td>{{k_paranoid}}</td></tr><tr><td>lean4lean (v4.35.0 build)</td><td>did not run: it stopped at the primitive <code>Nat.mod</code> with &ldquo;unknown constant <code>Decidable.intro</code>&rdquo;. That constant exists in Lean 4.35 and not in Lean 4.34, which this proof uses, so this build of lean4lean cannot read a 4.34 export. This says nothing about the proof. We are building the lean4lean release for Lean 4.34 to run instead.</td></tr></table>Logs: <a href=\"https://github.com/mrubinst/openai-erh-lean-check/tree/main/kernels\">kernels/</a>."
   }
  ],
  "log": [
+  {
+   "t": "2026-12-12 21:18 UTC",
+   "text": "Independent kernels on the export: con-ron passed (43 s, 133,158 declarations), nanoda passed (60 s), con-leche passed (94 s). lean4lean (the v4.35.0 build) stopped with &ldquo;unknown constant <code>Decidable.intro</code>&rdquo;: a version mismatch between that build and Lean 4.34, not a finding about the proof. Building lean4lean for Lean 4.34."
+  },
+  {
+   "t": "2026-12-12 21:16 UTC",
+   "text": "Kernel replay finished: 1,083 of 1,083 modules accepted. Export of the six theorems written (25.8 million lines, 1.4 GB)."
+  },
   {
    "t": "2026-12-12 21:02 UTC",
    "text": "<code>#print axioms</code>: all five theorems depend only on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>. Kernel replay and comparator started."

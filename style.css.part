@@ -43,3 +43,5 @@ pre code{background:none;padding:0}
 .log time{font-family:ui-monospace,Menlo,monospace;font-size:.82em;color:var(--muted);margin-right:.5em}
 footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
 @media (max-width:560px){ .steps td:first-child{width:auto} .kv{grid-template-columns:1fr} }
+
+table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border-top:1px solid #ddd;padding:.3em .7em .3em 0;vertical-align:top}table.k td:first-child{white-space:nowrap}
