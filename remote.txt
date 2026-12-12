@@ -2,10 +2,10 @@ commit=0a7d702ba75db81ba09de7600adeefcd637588c1
 total=1083
 built=1083
 build_errors=0
-replay_ok=461
+replay_ok=670
 replay_bad=0
-load=164.21
-now=2026-12-12 21:08 UTC
+load=164.56
+now=2026-12-12 21:11 UTC
 lean_files=211642
 --- axioms
 'OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis' depends on axioms: [propext,
