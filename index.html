@@ -63,8 +63,8 @@ footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
   <span class="badge wait">In progress</span>
   <div>
     <strong>Where things stand.</strong> The source is fetched, the statements are read, and the static scan is done. The proof of the five theorems uses 1083 modules on top of Mathlib; they are being compiled now. Nothing has been certified yet.
-    <div class="bar" aria-label="progress"><span style="width:39.7%"></span></div>
-    <div style="font-size:.9rem;color:var(--muted)">Compiled so far: 430 of 1083 modules (at 2026-12-12 20:55 UTC).</div>
+    <div class="bar" aria-label="progress"><span style="width:52.0%"></span></div>
+    <div style="font-size:.9rem;color:var(--muted)">Compiled so far: 563 of 1083 modules (at 2026-12-12 20:55 UTC).</div>
   </div>
 </div>
 
@@ -81,7 +81,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
 <tr><td><span class="badge ok">Done</span></td><td><div class="what">Static scan for unproved assumptions and kernel bypasses</div>
 <div class="how">In the 1083 files: no <code>axiom</code>, <code>admit</code>, <code>native_decide</code>, <code>implemented_by</code>, <code>extern</code>, <code>unsafe</code>, <code>ofReduceBool</code>, <code>run_cmd</code>, <code>initialize</code>, <code>addDecl</code>, <code>csimp</code>, <code>#eval</code> or <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in the two challenge files, where it stands for the proofs to be supplied. There is one <code>opaque</code> constant with a body (<code>Tensor/Diagonal/BoundCore.lean</code>), which the kernel checks like a definition, and five files define tactics (<code>compare_logs</code>, <code>pulse_bound</code>, <code>diag_bound</code>, <code>generic_point</code>, <code>scl</code>); tactics only produce terms that the kernel then checks. A text scan is a first filter. The authoritative checks are the rows below.</div></td></tr>
 <tr><td><span class="badge wait">Running</span></td><td><div class="what">Compile the 1083 modules</div>
-<div class="how"><code>lake build</code> with Lean v4.34.1 against Mathlib's prebuilt cache. Compiled so far: 430 of 1083.</div></td></tr>
+<div class="how"><code>lake build</code> with Lean v4.34.1 against Mathlib's prebuilt cache. Compiled so far: 563 of 1083.</div></td></tr>
 <tr><td><span class="badge wait">To do</span></td><td><div class="what"><code>#print axioms</code> for the five theorems</div>
 <div class="how">Each must depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</div></td></tr>
 <tr><td><span class="badge wait">To do</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
