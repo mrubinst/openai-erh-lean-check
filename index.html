@@ -56,15 +56,15 @@ footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
 <main>
 
 <h1>An independent check of the Lean proof of the extended Riemann hypothesis in openai/math</h1>
-<p class="sub">Checking the Lean 4 formalization released by OpenAI on 12 December 2026 (repository <a href="https://github.com/openai/math">openai/math</a>, family 384). The check is in progress; this page reports only our own runs. Last updated 2026-12-12 21:01 UTC.</p>
+<p class="sub">Checking the Lean 4 formalization released by OpenAI on 12 December 2026 (repository <a href="https://github.com/openai/math">openai/math</a>, family 384). The check is in progress; this page reports only our own runs. Last updated 2026-12-12 21:03 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/openai-erh-lean-check">GitHub repository</a> (scripts, logs and the source of this page) &middot; our earlier check of the Alp&ouml;ge&ndash;Claude proof: <a href="https://mrubinst.github.io/grh-lean-verification/">grh-lean-verification</a></p>
 
 <div class="box status">
   <span class="badge wait">In progress</span>
   <div>
     <strong>Where things stand.</strong> The source is fetched, the statements are read, and the static scan is done. The proof of the five theorems uses 1083 modules on top of Mathlib; they are being compiled now. Nothing has been certified yet.
-    <div class="bar" aria-label="progress"><span style="width:99.5%"></span></div>
-    <div style="font-size:.9rem;color:var(--muted)">Compiled so far: 1078 of 1083 modules (at 2026-12-12 21:01 UTC).</div>
+    <div class="bar" aria-label="progress"><span style="width:100.0%"></span></div>
+    <div style="font-size:.9rem;color:var(--muted)">Compiled so far: 1083 of 1083 modules (at 2026-12-12 21:03 UTC).</div>
   </div>
 </div>
 
@@ -81,7 +81,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
 <tr><td><span class="badge ok">Done</span></td><td><div class="what">Static scan for unproved assumptions and kernel bypasses</div>
 <div class="how">In the 1083 files: no <code>axiom</code>, <code>admit</code>, <code>native_decide</code>, <code>implemented_by</code>, <code>extern</code>, <code>unsafe</code>, <code>ofReduceBool</code>, <code>run_cmd</code>, <code>initialize</code>, <code>addDecl</code>, <code>csimp</code>, <code>#eval</code> or <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in the two challenge files, where it stands for the proofs to be supplied. There is one <code>opaque</code> constant with a body (<code>Tensor/Diagonal/BoundCore.lean</code>), which the kernel checks like a definition, and five files define tactics (<code>compare_logs</code>, <code>pulse_bound</code>, <code>diag_bound</code>, <code>generic_point</code>, <code>scl</code>); tactics only produce terms that the kernel then checks. A text scan is a first filter. The authoritative checks are the rows below.</div></td></tr>
 <tr><td><span class="badge wait">Running</span></td><td><div class="what">Compile the 1083 modules</div>
-<div class="how"><code>lake build</code> with Lean v4.34.1 against Mathlib's prebuilt cache. Compiled so far: 1078 of 1083.</div></td></tr>
+<div class="how"><code>lake build</code> with Lean v4.34.1 against Mathlib's prebuilt cache. Compiled so far: 1083 of 1083.</div></td></tr>
 <tr><td><span class="badge wait">To do</span></td><td><div class="what"><code>#print axioms</code> for the five theorems</div>
 <div class="how">Each must depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</div></td></tr>
 <tr><td><span class="badge wait">To do</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
@@ -157,6 +157,11 @@ theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :
 2026-12-12T20:54:19Z cpu152 cache_get ok
 2026-12-12T20:54:19Z cpu152 manifest check: revisions of the Mathlib dependencies are equal to those in Mathlib own manifest
 2026-12-12T20:54:19Z cpu152 build begin modules=1083 lean=Lean (version 4.34.1 mathlib=d13f23b723
+2026-12-12T21:01:47Z cpu152 build ok
+2026-12-12T21:01:47Z cpu152 axioms begin
+2026-12-12T21:01:58Z cpu152 axioms ok
+2026-12-12T21:01:58Z cpu152 replay begin (leanchecker on each module)
+2026-12-12T21:01:59Z cpu152 comparator ExtendedRiemannHypothesis begin (lake env comparator ComparatorChallenges/ExtendedRiemannHypothesis.json; sandbox: landrun)
 </code></pre>
 
 <footer>

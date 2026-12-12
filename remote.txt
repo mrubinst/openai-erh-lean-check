@@ -1,13 +1,46 @@
 commit=0a7d702ba75db81ba09de7600adeefcd637588c1
 total=1083
-built=1078
+built=1083
 build_errors=0
-replay_ok=0
+replay_ok=120
 replay_bad=0
-load=67.34
-now=2026-12-12 21:01 UTC
+load=140.38
+now=2026-12-12 21:03 UTC
 lean_files=211642
 --- axioms
+'OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.GRH.generalized_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ERH.extended_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExtendedRiemannHypothesis.riemannHypothesis : RiemannHypothesis
+GRH.generalized_riemann_hypothesis : ∀ (q : ℕ) [inst : NeZero q] (χ : DirichletCharacter ℂ q),
+  χ.IsPrimitive → ∀ (s : ℂ), DirichletCharacter.LFunction χ s = 0 → s ∉ Int.cast '' GRH.trivialZeros χ → s.re = 1 / 2
+ERH.extended_riemann_hypothesis : ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K],
+  ERH.ExtendedRiemannHypothesis K
+def OAI.NumberTheory.ERH.ExtendedRiemannHypothesis.{u_1} : (K : Type u_1) → [inst : Field K] → [NumberField K] → Prop :=
+fun K [Field K] [NumberField K] =>
+  ∀ (Z : ℂ → ℂ), ERH.IsDedekindZeta K Z → ∀ (s : ℂ), 0 < s.re → s.re < 1 → Z s = 0 → s.re = 1 / 2
+def OAI.NumberTheory.ERH.IsDedekindZeta.{u_1} : (K : Type u_1) → [inst : Field K] → [NumberField K] → (ℂ → ℂ) → Prop :=
+fun K [Field K] [NumberField K] Z =>
+  DifferentiableOn ℂ Z {1}ᶜ ∧ ∀ (s : ℂ), 1 < s.re → Z s = NumberField.dedekindZeta K s
+def RiemannHypothesis : Prop :=
+∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → s.re = 1 / 2
+ExtendedRiemannHypothesis.dedekindZeta_criticalLine : ∀ (K : Type) [inst : Field K] [inst_1 : NumberField K],
+  ∃ g,
+    Differentiable ℂ g ∧
+      g 1 ≠ 0 ∧
+        (∀ (s : ℂ), 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧
+          ∀ (s : ℂ), 0 < s.re → s.re < 1 → g s = 0 → s.re = 1 / 2
 --- stages
 2026-12-12T20:47:35Z cpu152 fetch begin (git clone --depth 1 https://github.com/openai/math, main)
 2026-12-12T20:49:04Z cpu152 fetch ok commit=0a7d702ba75db81ba09de7600adeefcd637588c1 date=2026-12-12T09:28:30-08:00 lean_files=211642 size=4.3G
@@ -27,3 +60,8 @@ lean_files=211642
 2026-12-12T20:54:19Z cpu152 cache_get ok
 2026-12-12T20:54:19Z cpu152 manifest check: revisions of the Mathlib dependencies are equal to those in Mathlib own manifest
 2026-12-12T20:54:19Z cpu152 build begin modules=1083 lean=Lean (version 4.34.1 mathlib=d13f23b723
+2026-12-12T21:01:47Z cpu152 build ok
+2026-12-12T21:01:47Z cpu152 axioms begin
+2026-12-12T21:01:58Z cpu152 axioms ok
+2026-12-12T21:01:58Z cpu152 replay begin (leanchecker on each module)
+2026-12-12T21:01:59Z cpu152 comparator ExtendedRiemannHypothesis begin (lake env comparator ComparatorChallenges/ExtendedRiemannHypothesis.json; sandbox: landrun)

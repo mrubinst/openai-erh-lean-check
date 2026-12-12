@@ -1,0 +1,33 @@
+'OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.GRH.generalized_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ERH.extended_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExtendedRiemannHypothesis.riemannHypothesis : RiemannHypothesis
+GRH.generalized_riemann_hypothesis : ∀ (q : ℕ) [inst : NeZero q] (χ : DirichletCharacter ℂ q),
+  χ.IsPrimitive → ∀ (s : ℂ), DirichletCharacter.LFunction χ s = 0 → s ∉ Int.cast '' GRH.trivialZeros χ → s.re = 1 / 2
+ERH.extended_riemann_hypothesis : ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K],
+  ERH.ExtendedRiemannHypothesis K
+def OAI.NumberTheory.ERH.ExtendedRiemannHypothesis.{u_1} : (K : Type u_1) → [inst : Field K] → [NumberField K] → Prop :=
+fun K [Field K] [NumberField K] =>
+  ∀ (Z : ℂ → ℂ), ERH.IsDedekindZeta K Z → ∀ (s : ℂ), 0 < s.re → s.re < 1 → Z s = 0 → s.re = 1 / 2
+def OAI.NumberTheory.ERH.IsDedekindZeta.{u_1} : (K : Type u_1) → [inst : Field K] → [NumberField K] → (ℂ → ℂ) → Prop :=
+fun K [Field K] [NumberField K] Z =>
+  DifferentiableOn ℂ Z {1}ᶜ ∧ ∀ (s : ℂ), 1 < s.re → Z s = NumberField.dedekindZeta K s
+def RiemannHypothesis : Prop :=
+∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → s.re = 1 / 2
+ExtendedRiemannHypothesis.dedekindZeta_criticalLine : ∀ (K : Type) [inst : Field K] [inst_1 : NumberField K],
+  ∃ g,
+    Differentiable ℂ g ∧
+      g 1 ≠ 0 ∧
+        (∀ (s : ℂ), 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧
+          ∀ (s : ℂ), 0 < s.re → s.re < 1 → g s = 0 → s.re = 1 / 2

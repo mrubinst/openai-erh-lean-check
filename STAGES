@@ -16,3 +16,8 @@
 2026-12-12T20:54:19Z cpu152 cache_get ok
 2026-12-12T20:54:19Z cpu152 manifest check: revisions of the Mathlib dependencies are equal to those in Mathlib own manifest
 2026-12-12T20:54:19Z cpu152 build begin modules=1083 lean=Lean (version 4.34.1 mathlib=d13f23b723
+2026-12-12T21:01:47Z cpu152 build ok
+2026-12-12T21:01:47Z cpu152 axioms begin
+2026-12-12T21:01:58Z cpu152 axioms ok
+2026-12-12T21:01:58Z cpu152 replay begin (leanchecker on each module)
+2026-12-12T21:01:59Z cpu152 comparator ExtendedRiemannHypothesis begin (lake env comparator ComparatorChallenges/ExtendedRiemannHypothesis.json; sandbox: landrun)
