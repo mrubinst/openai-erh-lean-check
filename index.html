@@ -56,15 +56,15 @@ footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
 <main>
 
 <h1>An independent check of the Lean proof of the extended Riemann hypothesis in openai/math</h1>
-<p class="sub">Checking the Lean 4 formalization released by OpenAI on 12 December 2026 (repository <a href="https://github.com/openai/math">openai/math</a>, family 384). The check is in progress; this page reports only our own runs. Last updated 2026-12-12 21:03 UTC.</p>
+<p class="sub">Checking the Lean 4 formalization released by OpenAI on 12 December 2026 (repository <a href="https://github.com/openai/math">openai/math</a>, family 384). The check is in progress; this page reports only our own runs. Last updated 2026-12-12 21:05 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/openai-erh-lean-check">GitHub repository</a> (scripts, logs and the source of this page) &middot; our earlier check of the Alp&ouml;ge&ndash;Claude proof: <a href="https://mrubinst.github.io/grh-lean-verification/">grh-lean-verification</a></p>
 
 <div class="box status">
   <span class="badge wait">In progress</span>
   <div>
-    <strong>Where things stand.</strong> The source is fetched, the statements are read, and the static scan is done. The proof of the five theorems uses 1083 modules on top of Mathlib; they are being compiled now. Nothing has been certified yet.
-    <div class="bar" aria-label="progress"><span style="width:100.0%"></span></div>
-    <div style="font-size:.9rem;color:var(--muted)">Compiled so far: 1083 of 1083 modules (at 2026-12-12 21:03 UTC).</div>
+    <strong>Where things stand.</strong> All 1083 modules compile with no errors, and <code>#print axioms</code> reports only the three standard axioms for the five theorems. The kernel replay of every module and the comparator are running. The independent kernels come next.
+    
+    <div style="font-size:.9rem;color:var(--muted)">Kernel replay: 179 of 1083 modules accepted, 0 rejected (at 2026-12-12 21:05 UTC).</div>
   </div>
 </div>
 
@@ -80,13 +80,13 @@ footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
 <div class="how">Lean <code>v4.34.1</code> from the official release server. Mathlib at the pinned commit <span class="mono">d13f23b7</span>, cloned from <code>leanprover-community/mathlib4</code>; the revisions of its eight dependencies in the repository's manifest are compared with Mathlib's own manifest (result in the stage log).</div></td></tr>
 <tr><td><span class="badge ok">Done</span></td><td><div class="what">Static scan for unproved assumptions and kernel bypasses</div>
 <div class="how">In the 1083 files: no <code>axiom</code>, <code>admit</code>, <code>native_decide</code>, <code>implemented_by</code>, <code>extern</code>, <code>unsafe</code>, <code>ofReduceBool</code>, <code>run_cmd</code>, <code>initialize</code>, <code>addDecl</code>, <code>csimp</code>, <code>#eval</code> or <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in the two challenge files, where it stands for the proofs to be supplied. There is one <code>opaque</code> constant with a body (<code>Tensor/Diagonal/BoundCore.lean</code>), which the kernel checks like a definition, and five files define tactics (<code>compare_logs</code>, <code>pulse_bound</code>, <code>diag_bound</code>, <code>generic_point</code>, <code>scl</code>); tactics only produce terms that the kernel then checks. A text scan is a first filter. The authoritative checks are the rows below.</div></td></tr>
-<tr><td><span class="badge wait">Running</span></td><td><div class="what">Compile the 1083 modules</div>
-<div class="how"><code>lake build</code> with Lean v4.34.1 against Mathlib's prebuilt cache. Compiled so far: 1083 of 1083.</div></td></tr>
-<tr><td><span class="badge wait">To do</span></td><td><div class="what"><code>#print axioms</code> for the five theorems</div>
-<div class="how">Each must depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</div></td></tr>
-<tr><td><span class="badge wait">To do</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
-<div class="how">For each of the 1083 modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced.</div></td></tr>
-<tr><td><span class="badge wait">To do</span></td><td><div class="what">Comparator</div>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Compile the 1083 modules</div>
+<div class="how"><strong>1083 of 1083 modules compiled, 0 errors</strong>, with Lean v4.34.1 against Mathlib's prebuilt cache. <code>lake build</code> took 7 min 28 s of wall time on 160 cores; finished 2026-12-12 21:01:47 UTC.</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what"><code>#print axioms</code> for the five theorems</div>
+<div class="how">Each of the five theorems, and the internal theorem <code>dedekindZeta_criticalLine</code> from which they follow, depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. No <code>sorryAx</code>, nothing else. Full output: <a href="our_axioms.out">our_axioms.out</a>, produced by <a href="scripts/OurAxioms.lean">OurAxioms.lean</a>. The same file prints the types of the proved theorems; they agree with the statements below.</div></td></tr>
+<tr><td><span class="badge wait">Running</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
+<div class="how">For each of the 1083 modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced. So far 179 of 1083 modules accepted, 0 rejected.</div></td></tr>
+<tr><td><span class="badge wait">Running</span></td><td><div class="what">Comparator</div>
 <div class="how">The <a href="https://github.com/leanprover/comparator">comparator</a> exports each theorem with everything it depends on, checks that the statement proved is the statement in the challenge file, that no axiom beyond the three is used, and runs the Lean kernel on the export. We run it on the two configuration files shipped in the repository.</div></td></tr>
 <tr><td><span class="badge wait">To do</span></td><td><div class="what">Independent kernels on the export</div>
 <div class="how">The same export checked by kernels written independently of Lean's (nanoda, in Rust, and others as available for this Lean version).</div></td></tr>
@@ -131,6 +131,8 @@ theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :
 
 <h2>Log</h2>
 <ul class="log" id="log">
+<li><time>2026-12-12 21:02 UTC</time><code>#print axioms</code>: all five theorems depend only on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>. Kernel replay and comparator started.</li>
+<li><time>2026-12-12 21:01 UTC</time>Compile finished: 1,083 of 1,083 modules, 0 errors, 7 min 28 s.</li>
 <li><time>2026-12-12 20:54 UTC</time>The first download of Mathlib's cache failed while unpacking (our limit on open files was too low). Raised the limit and started again; the build follows.</li>
 <li><time>2026-12-12 20:53 UTC</time>comparator v4.34.0, lean4export and landrun compiled with the pinned Lean v4.34.1.</li>
 <li><time>2026-12-12 20:51 UTC</time>Import closure computed: the five theorems use 1,083 modules of the repository, importing only Mathlib and Lean. Static scan of these files done.</li>

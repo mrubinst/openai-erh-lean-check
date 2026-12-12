@@ -8,9 +8,9 @@
   "wait",
   "In progress"
  ],
- "where": "The source is fetched, the statements are read, and the static scan is done. The proof of the five theorems uses {{total}} modules on top of Mathlib; they are being compiled now. Nothing has been certified yet.",
- "pct": "build",
- "note": "Compiled so far: {{built}} of {{total}} modules (at {{now}}).",
+ "where": "All {{total}} modules compile with no errors, and <code>#print axioms</code> reports only the three standard axioms for the five theorems. The kernel replay of every module and the comparator are running. The independent kernels come next.",
+ "pct": null,
+ "note": "Kernel replay: {{replay_ok}} of {{total}} modules accepted, {{replay_bad}} rejected (at {{now}}).",
  "checklist": [
   {
    "status": "done",
@@ -38,22 +38,22 @@
    "how": "In the {{total}} files: no <code>axiom</code>, <code>admit</code>, <code>native_decide</code>, <code>implemented_by</code>, <code>extern</code>, <code>unsafe</code>, <code>ofReduceBool</code>, <code>run_cmd</code>, <code>initialize</code>, <code>addDecl</code>, <code>csimp</code>, <code>#eval</code> or <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in the two challenge files, where it stands for the proofs to be supplied. There is one <code>opaque</code> constant with a body (<code>Tensor/Diagonal/BoundCore.lean</code>), which the kernel checks like a definition, and five files define tactics (<code>compare_logs</code>, <code>pulse_bound</code>, <code>diag_bound</code>, <code>generic_point</code>, <code>scl</code>); tactics only produce terms that the kernel then checks. A text scan is a first filter. The authoritative checks are the rows below."
   },
   {
-   "status": "run",
+   "status": "done",
    "what": "Compile the {{total}} modules",
-   "how": "<code>lake build</code> with Lean v4.34.1 against Mathlib's prebuilt cache. Compiled so far: {{built}} of {{total}}."
+   "how": "<strong>{{total}} of {{total}} modules compiled, 0 errors</strong>, with Lean v4.34.1 against Mathlib's prebuilt cache. <code>lake build</code> took 7 min 28 s of wall time on 160 cores; finished 2026-12-12 21:01:47 UTC."
   },
   {
-   "status": "todo",
+   "status": "done",
    "what": "<code>#print axioms</code> for the five theorems",
-   "how": "Each must depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>."
+   "how": "Each of the five theorems, and the internal theorem <code>dedekindZeta_criticalLine</code> from which they follow, depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. No <code>sorryAx</code>, nothing else. Full output: <a href=\"our_axioms.out\">our_axioms.out</a>, produced by <a href=\"scripts/OurAxioms.lean\">OurAxioms.lean</a>. The same file prints the types of the proved theorems; they agree with the statements below."
   },
   {
-   "status": "todo",
+   "status": "run",
    "what": "Kernel replay of every module (<code>leanchecker</code>)",
-   "how": "For each of the {{total}} modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced."
+   "how": "For each of the {{total}} modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced. So far {{replay_ok}} of {{total}} modules accepted, {{replay_bad}} rejected."
   },
   {
-   "status": "todo",
+   "status": "run",
    "what": "Comparator",
    "how": "The <a href=\"https://github.com/leanprover/comparator\">comparator</a> exports each theorem with everything it depends on, checks that the statement proved is the statement in the challenge file, that no axiom beyond the three is used, and runs the Lean kernel on the export. We run it on the two configuration files shipped in the repository."
   },
@@ -64,6 +64,14 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-12 21:02 UTC",
+   "text": "<code>#print axioms</code>: all five theorems depend only on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>. Kernel replay and comparator started."
+  },
+  {
+   "t": "2026-12-12 21:01 UTC",
+   "text": "Compile finished: 1,083 of 1,083 modules, 0 errors, 7 min 28 s."
+  },
   {
    "t": "2026-12-12 20:54 UTC",
    "text": "The first download of Mathlib's cache failed while unpacking (our limit on open files was too low). Raised the limit and started again; the build follows."
