@@ -21,3 +21,4 @@
 2026-12-12T21:01:58Z cpu152 axioms ok
 2026-12-12T21:01:58Z cpu152 replay begin (leanchecker on each module)
 2026-12-12T21:01:59Z cpu152 comparator ExtendedRiemannHypothesis begin (lake env comparator ComparatorChallenges/ExtendedRiemannHypothesis.json; sandbox: landrun)
+2026-12-12T21:13:18Z cpu152 export begin (lean4export, six theorems)
