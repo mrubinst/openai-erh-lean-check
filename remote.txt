@@ -2,11 +2,19 @@ commit=0a7d702ba75db81ba09de7600adeefcd637588c1
 total=1083
 built=1083
 build_errors=0
-replay_ok=1055
+replay_ok=1083
 replay_bad=0
-load=164.92
-now=2026-12-12 21:16 UTC
+load=139.77
+now=2026-12-12 21:18 UTC
 lean_files=211642
+k_lean=running
+k_paranoid=running
+k_lean4lean=FAILED (exit code 1, after 88 s)
+k_nanoda=passed (60 s)
+k_conleche=passed (94 s)
+k_conron=passed (43 s)
+cmp_ExtendedRiemannHypothesis=running since 21:01 UTC
+cmp_HeckeArtin=not started
 --- axioms
 'OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis' depends on axioms: [propext,
  Classical.choice,
@@ -66,3 +74,16 @@ ExtendedRiemannHypothesis.dedekindZeta_criticalLine : ∀ (K : Type) [inst : Fie
 2026-12-12T21:01:58Z cpu152 replay begin (leanchecker on each module)
 2026-12-12T21:01:59Z cpu152 comparator ExtendedRiemannHypothesis begin (lake env comparator ComparatorChallenges/ExtendedRiemannHypothesis.json; sandbox: landrun)
 2026-12-12T21:13:18Z cpu152 export begin (lean4export, six theorems)
+2026-12-12T21:16:37Z cpu152 replay done ok=1083 bad=0
+2026-12-12T21:16:37Z cpu152 pipeline finished
+2026-12-12T21:16:49Z cpu152 export ok 210s 1.4G 25802371 lines sha256=b24ae313811cf4b8
+2026-12-12T21:16:49Z cpu152 kernel paranoid begin
+2026-12-12T21:16:49Z cpu152 kernel conron begin
+2026-12-12T21:16:49Z cpu152 kernel nanoda begin
+2026-12-12T21:16:49Z cpu152 kernel lean4lean begin
+2026-12-12T21:16:49Z cpu152 kernel lean begin
+2026-12-12T21:16:49Z cpu152 kernel conleche begin
+2026-12-12T21:17:32Z cpu152 kernel conron ok 43s
+2026-12-12T21:17:49Z cpu152 kernel nanoda ok 60s
+2026-12-12T21:18:17Z cpu152 kernel lean4lean FAILED rc=1 88s: Command exited with non-zero status 1
+2026-12-12T21:18:23Z cpu152 kernel conleche ok 94s

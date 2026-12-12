@@ -56,7 +56,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
 <main>
 
 <h1>An independent check of the Lean proof of the extended Riemann hypothesis in openai/math</h1>
-<p class="sub">Checking the Lean 4 formalization released by OpenAI on 12 December 2026 (repository <a href="https://github.com/openai/math">openai/math</a>, family 384). The check is in progress; this page reports only our own runs. Last updated 2026-12-12 21:16 UTC.</p>
+<p class="sub">Checking the Lean 4 formalization released by OpenAI on 12 December 2026 (repository <a href="https://github.com/openai/math">openai/math</a>, family 384). The check is in progress; this page reports only our own runs. Last updated 2026-12-12 21:18 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/openai-erh-lean-check">GitHub repository</a> (scripts, logs and the source of this page) &middot; our earlier check of the Alp&ouml;ge&ndash;Claude proof: <a href="https://mrubinst.github.io/grh-lean-verification/">grh-lean-verification</a></p>
 
 <div class="box status">
@@ -64,7 +64,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
   <div>
     <strong>Where things stand.</strong> All 1083 modules compile with no errors, and <code>#print axioms</code> reports only the three standard axioms for the five theorems. The kernel replay of every module and the comparator are running. The independent kernels come next.
     
-    <div style="font-size:.9rem;color:var(--muted)">Kernel replay: 1055 of 1083 modules accepted, 0 rejected (at 2026-12-12 21:16 UTC).</div>
+    <div style="font-size:.9rem;color:var(--muted)">Kernel replay: 1083 of 1083 modules accepted, 0 rejected (at 2026-12-12 21:18 UTC).</div>
   </div>
 </div>
 
@@ -85,7 +85,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
 <tr><td><span class="badge ok">Done</span></td><td><div class="what"><code>#print axioms</code> for the five theorems</div>
 <div class="how">Each of the five theorems, and the internal theorem <code>dedekindZeta_criticalLine</code> from which they follow, depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. No <code>sorryAx</code>, nothing else. Full output: <a href="our_axioms.out">our_axioms.out</a>, produced by <a href="scripts/OurAxioms.lean">OurAxioms.lean</a>. The same file prints the types of the proved theorems; they agree with the statements below.</div></td></tr>
 <tr><td><span class="badge wait">Running</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
-<div class="how">For each of the 1083 modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced. So far 1055 of 1083 modules accepted, 0 rejected.</div></td></tr>
+<div class="how">For each of the 1083 modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced. So far 1083 of 1083 modules accepted, 0 rejected.</div></td></tr>
 <tr><td><span class="badge wait">Running</span></td><td><div class="what">Comparator</div>
 <div class="how">The <a href="https://github.com/leanprover/comparator">comparator</a> exports each theorem with everything it depends on, checks that the statement proved is the statement in the challenge file, that no axiom beyond the three is used, and runs the Lean kernel on the export. We run it on the two configuration files shipped in the repository.</div></td></tr>
 <tr><td><span class="badge wait">To do</span></td><td><div class="what">Independent kernels on the export</div>
@@ -165,6 +165,19 @@ theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :
 2026-12-12T21:01:58Z cpu152 replay begin (leanchecker on each module)
 2026-12-12T21:01:59Z cpu152 comparator ExtendedRiemannHypothesis begin (lake env comparator ComparatorChallenges/ExtendedRiemannHypothesis.json; sandbox: landrun)
 2026-12-12T21:13:18Z cpu152 export begin (lean4export, six theorems)
+2026-12-12T21:16:37Z cpu152 replay done ok=1083 bad=0
+2026-12-12T21:16:37Z cpu152 pipeline finished
+2026-12-12T21:16:49Z cpu152 export ok 210s 1.4G 25802371 lines sha256=b24ae313811cf4b8
+2026-12-12T21:16:49Z cpu152 kernel paranoid begin
+2026-12-12T21:16:49Z cpu152 kernel conron begin
+2026-12-12T21:16:49Z cpu152 kernel nanoda begin
+2026-12-12T21:16:49Z cpu152 kernel lean4lean begin
+2026-12-12T21:16:49Z cpu152 kernel lean begin
+2026-12-12T21:16:49Z cpu152 kernel conleche begin
+2026-12-12T21:17:32Z cpu152 kernel conron ok 43s
+2026-12-12T21:17:49Z cpu152 kernel nanoda ok 60s
+2026-12-12T21:18:17Z cpu152 kernel lean4lean FAILED rc=1 88s: Command exited with non-zero status 1
+2026-12-12T21:18:23Z cpu152 kernel conleche ok 94s
 </code></pre>
 
 <footer>
