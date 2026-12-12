@@ -1,0 +1,18 @@
+2026-12-12T20:47:35Z cpu152 fetch begin (git clone --depth 1 https://github.com/openai/math, main)
+2026-12-12T20:49:04Z cpu152 fetch ok commit=0a7d702ba75db81ba09de7600adeefcd637588c1 date=2026-12-12T09:28:30-08:00 lean_files=211642 size=4.3G
+2026-12-12T20:49:04Z cpu152 toolchain leanprover/lean4:v4.34.1 install begin
+2026-12-12T20:50:02Z cpu152 toolchain rc=0 bin: cadical clang lake ld.lld lean leanc leanchecker leanir leanmake leantar llvm-ar 
+2026-12-12T20:50:02Z cpu152 fetch finished
+2026-12-12T20:50:50Z cpu152 workspace: 1083 source files copied, sha256 equal to the clone
+2026-12-12T20:50:50Z cpu152 manifest: Mathlib and its 8 dependencies, revisions taken from the project manifest
+2026-12-12T20:50:50Z cpu152 cache_get begin
+2026-12-12T20:51:33Z cpu152 tools begin
+2026-12-12T20:52:29Z cpu152 comparator v4.34.0 (d03acab) built with v4.34.1 rc=0
+2026-12-12T20:52:42Z cpu152 lean4export 076e8e57 (the commit comparator v4.34.0 pins) built with v4.34.1 rc=0
+2026-12-12T20:53:02Z cpu152 cache_get FAILED
+2026-12-12T20:53:21Z cpu152 landrun (573aa72) go build rc=0
+2026-12-12T20:53:22Z cpu152 tools finished: comparator landrun lean4export 
+2026-12-12T20:53:56Z cpu152 cache_get retry (first attempt ran out of file descriptors while unpacking; limit raised to 1048576)
+2026-12-12T20:54:19Z cpu152 cache_get ok
+2026-12-12T20:54:19Z cpu152 manifest check: revisions of the Mathlib dependencies are equal to those in Mathlib own manifest
+2026-12-12T20:54:19Z cpu152 build begin modules=1083 lean=Lean (version 4.34.1 mathlib=d13f23b723
