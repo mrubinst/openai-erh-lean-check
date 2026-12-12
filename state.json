@@ -8,9 +8,9 @@
   "wait",
   "In progress"
  ],
- "where": "All {{total}} modules compile with no errors; <code>#print axioms</code> reports only the three standard axioms; the kernel replay accepted every module; <strong>the comparator accepted the proofs of RH, GRH and ERH (&ldquo;Your solution is okay!&rdquo;)</strong>; and five checkers accepted the exported proof: nanoda, con-ron, con-leche, the Lean kernel, and the paranoid build of the Lean kernel. Still running: the comparator on the second configuration (Hecke and Artin <i>L</i>-functions), and lean4lean, which replays all of Mathlib and will take some hours.",
+ "where": "All {{total}} modules compile with no errors; <code>#print axioms</code> reports only the three standard axioms; the kernel replay accepted every module; <strong>the comparator accepted both challenge files: the proofs of RH, GRH and ERH, and the two theorems on Hecke and Artin L-functions (&ldquo;Your solution is okay!&rdquo;)</strong>; and five checkers accepted the exported proof: nanoda, con-ron, con-leche, the Lean kernel, and the paranoid build of the Lean kernel. One run remains: lean4lean (the build for Lean 4.34), which replays the final module together with all of Mathlib and takes hours.",
  "pct": null,
- "note": "Comparator: RH/GRH/ERH {{cmp_ExtendedRiemannHypothesis}}; Hecke/Artin {{cmp_HeckeArtin}}. Last update {{now}}.",
+ "note": "Remaining: lean4lean for Lean 4.34: {{k_lean4lean34}}. Last update {{now}}.",
  "checklist": [
   {
    "status": "done",
@@ -53,7 +53,7 @@
    "how": "For each of the {{total}} modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced. <strong>{{replay_ok}} of {{total}} modules accepted, {{replay_bad}} rejected.</strong> Finished 2026-12-12 21:16:37 UTC (15 minutes, 40 modules at a time)."
   },
   {
-   "status": "run",
+   "status": "done",
    "what": "Comparator",
    "how": "The <a href=\"https://github.com/leanprover/comparator\">comparator</a> exports each theorem with everything it depends on, checks that the statement proved is the statement in the challenge file, that no axiom beyond the three is used, and runs the Lean kernel on the export. We run it on the two configuration files shipped in the repository. <strong>Status:</strong> <code>ExtendedRiemannHypothesis.json</code> (RH, GRH, ERH): {{cmp_ExtendedRiemannHypothesis}}; <code>HeckeArtin.json</code>: {{cmp_HeckeArtin}}. The sandbox (landrun) started without error on this machine; the kernel here supports Landlock ABI v4, so the file-system restrictions are enforced and some newer network and signal restrictions are not (landrun prints a warning to that effect)."
   },
@@ -64,6 +64,10 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-12 21:32 UTC",
+   "text": "Comparator on <code>HeckeArtin.json</code> (the theorems <code>exists_heckeLFunction</code> and <code>exists_artinLFunction</code>) finished after 11 min, inside the landrun sandbox: &ldquo;Your solution is okay!&rdquo; Log: <a href=\"comparator.HeckeArtin.log\">comparator.HeckeArtin.log</a>. Both challenge files shipped in the repository are now accepted. Still running: lean4lean for Lean 4.34."
+  },
   {
    "t": "2026-12-12 21:28 UTC",
    "text": "On the export: the Lean kernel (<code>leanchecker --from-export</code>) passed in 10 min 1 s and its paranoid build (<code>leanchecker-paranoid</code>) in 11 min 45 s. Five of the six checkers have now accepted the export; lean4lean (the build for Lean 4.34) is still running."
