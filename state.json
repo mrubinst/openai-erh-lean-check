@@ -1,0 +1,85 @@
+{
+ "title": "OpenAI ERH Lean Check",
+ "description": "An independent check, on our own hardware, of the Lean 4 formalization of the Riemann hypothesis and the extended Riemann hypothesis for Dedekind zeta functions released in the openai/math repository on 12 December 2026.",
+ "h1": "An independent check of the Lean proof of the extended Riemann hypothesis in openai/math",
+ "sub": "Checking the Lean 4 formalization released by OpenAI on 12 December 2026 (repository <a href=\"https://github.com/openai/math\">openai/math</a>, family 384). The check is in progress; this page reports only our own runs. Last updated {{now}}.",
+ "links": "<a href=\"https://www.math.uwaterloo.ca/~mrubinst/\">Michael Rubinstein</a> &middot; <a href=\"https://github.com/mrubinst/openai-erh-lean-check\">GitHub repository</a> (scripts, logs and the source of this page) &middot; our earlier check of the Alp&ouml;ge&ndash;Claude proof: <a href=\"https://mrubinst.github.io/grh-lean-verification/\">grh-lean-verification</a>",
+ "badge": [
+  "wait",
+  "In progress"
+ ],
+ "where": "The source is fetched, the statements are read, and the static scan is done. The proof of the five theorems uses {{total}} modules on top of Mathlib; they are being compiled now. Nothing has been certified yet.",
+ "pct": "build",
+ "note": "Compiled so far: {{built}} of {{total}} modules (at {{now}}).",
+ "checklist": [
+  {
+   "status": "done",
+   "what": "Source fetched from the public repository",
+   "how": "<code>git clone --depth 1 https://github.com/openai/math</code> on 12 December 2026, 20:49 UTC: commit <span class=\"mono\">{{commit}}</span> (the merge of the 12 December release). The Lean directory has {{lean_files}} <code>.lean</code> files."
+  },
+  {
+   "status": "done",
+   "what": "The theorem statements say what they should",
+   "how": "Read by hand; see <a href=\"#statements\">below</a>. RH is Mathlib's own <code>RiemannHypothesis</code>. The ERH statement quantifies over every holomorphic continuation of Mathlib's Dedekind zeta series."
+  },
+  {
+   "status": "done",
+   "what": "Which modules the proof uses",
+   "how": "{{total}} modules, about 200,000 lines, importing only Mathlib and Lean (<a href=\"#scope\">details</a>). The longest import chain has 32 modules."
+  },
+  {
+   "status": "done",
+   "what": "The dependencies are genuine upstream releases",
+   "how": "Lean <code>v4.34.1</code> from the official release server. Mathlib at the pinned commit <span class=\"mono\">d13f23b7</span>, cloned from <code>leanprover-community/mathlib4</code>; the revisions of its eight dependencies in the repository's manifest are compared with Mathlib's own manifest (result in the stage log)."
+  },
+  {
+   "status": "done",
+   "what": "Static scan for unproved assumptions and kernel bypasses",
+   "how": "In the {{total}} files: no <code>axiom</code>, <code>admit</code>, <code>native_decide</code>, <code>implemented_by</code>, <code>extern</code>, <code>unsafe</code>, <code>ofReduceBool</code>, <code>run_cmd</code>, <code>initialize</code>, <code>addDecl</code>, <code>csimp</code>, <code>#eval</code> or <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in the two challenge files, where it stands for the proofs to be supplied. There is one <code>opaque</code> constant with a body (<code>Tensor/Diagonal/BoundCore.lean</code>), which the kernel checks like a definition, and five files define tactics (<code>compare_logs</code>, <code>pulse_bound</code>, <code>diag_bound</code>, <code>generic_point</code>, <code>scl</code>); tactics only produce terms that the kernel then checks. A text scan is a first filter. The authoritative checks are the rows below."
+  },
+  {
+   "status": "run",
+   "what": "Compile the {{total}} modules",
+   "how": "<code>lake build</code> with Lean v4.34.1 against Mathlib's prebuilt cache. Compiled so far: {{built}} of {{total}}."
+  },
+  {
+   "status": "todo",
+   "what": "<code>#print axioms</code> for the five theorems",
+   "how": "Each must depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>."
+  },
+  {
+   "status": "todo",
+   "what": "Kernel replay of every module (<code>leanchecker</code>)",
+   "how": "For each of the {{total}} modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced."
+  },
+  {
+   "status": "todo",
+   "what": "Comparator",
+   "how": "The <a href=\"https://github.com/leanprover/comparator\">comparator</a> exports each theorem with everything it depends on, checks that the statement proved is the statement in the challenge file, that no axiom beyond the three is used, and runs the Lean kernel on the export. We run it on the two configuration files shipped in the repository."
+  },
+  {
+   "status": "todo",
+   "what": "Independent kernels on the export",
+   "how": "The same export checked by kernels written independently of Lean's (nanoda, in Rust, and others as available for this Lean version)."
+  }
+ ],
+ "log": [
+  {
+   "t": "2026-12-12 20:54 UTC",
+   "text": "The first download of Mathlib's cache failed while unpacking (our limit on open files was too low). Raised the limit and started again; the build follows."
+  },
+  {
+   "t": "2026-12-12 20:53 UTC",
+   "text": "comparator v4.34.0, lean4export and landrun compiled with the pinned Lean v4.34.1."
+  },
+  {
+   "t": "2026-12-12 20:51 UTC",
+   "text": "Import closure computed: the five theorems use 1,083 modules of the repository, importing only Mathlib and Lean. Static scan of these files done."
+  },
+  {
+   "t": "2026-12-12 20:49 UTC",
+   "text": "Repository cloned (commit <span class=\"mono\">0a7d702b</span>); Lean v4.34.1 installed."
+  }
+ ],
+ "footer": "The checks are run by Claude Code (an AI agent) on the account owner's university compute allocation; every result here comes from our own runs. Source of this page: <a href=\"https://github.com/mrubinst/openai-erh-lean-check\">github.com/mrubinst/openai-erh-lean-check</a>."
+}

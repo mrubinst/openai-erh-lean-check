@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI ERH Lean Check</title>
+<meta name="description" content="An independent check, on our own hardware, of the Lean 4 formalization of the Riemann hypothesis and the extended Riemann hypothesis for Dedekind zeta functions released in the openai/math repository on 12 December 2026.">
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5f6368; --line:#e3e0d8; --card:#ffffff;
+  --accent:#2f5d8a; --ok:#1e7a46; --okbg:#e6f4ec; --wait:#8a5a00; --waitbg:#fdf3dc;
+  --bad:#a12a2a; --badbg:#fbe7e7; --code:#f3f1ec;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141517; --fg:#e8e6e3; --muted:#a0a4a8; --line:#2c2e33; --card:#1b1c1f;
+  --accent:#8db4dc; --ok:#6fcf97; --okbg:#173326; --wait:#f2c46d; --waitbg:#3a2e14;
+  --bad:#ff9a9a; --badbg:#3b1a1a; --code:#22242a; } }
+:root[data-theme="dark"]{
+  --bg:#141517; --fg:#e8e6e3; --muted:#a0a4a8; --line:#2c2e33; --card:#1b1c1f;
+  --accent:#8db4dc; --ok:#6fcf97; --okbg:#173326; --wait:#f2c46d; --waitbg:#3a2e14;
+  --bad:#ff9a9a; --badbg:#3b1a1a; --code:#22242a; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .4rem}
+h2{font-size:1.25rem;margin:2.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+h3{font-size:1.02rem;margin:1.6rem 0 .4rem}
+p,li{max-width:72ch}
+a{color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 1.4rem}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
+code{background:var(--code);padding:.1em .3em;border-radius:4px}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto;line-height:1.45}
+pre code{background:none;padding:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:1rem 0}
+.status{display:flex;gap:14px;align-items:flex-start}
+.badge{display:inline-block;font:600 .74rem/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;padding:.38em .6em;border-radius:999px;white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)} .wait{background:var(--waitbg);color:var(--wait)} .bad{background:var(--badbg);color:var(--bad)}
+.steps{width:100%;border-collapse:collapse;font-size:.95rem}
+.steps td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top}
+.steps td:first-child{width:7.5rem}
+.steps .what{font-weight:600}
+.steps .how{color:var(--muted);font-size:.9rem}
+.bar{height:10px;background:var(--code);border-radius:6px;overflow:hidden;margin:.5rem 0}
+.bar>span{display:block;height:100%;background:var(--accent)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-size:.93rem}
+.kv div:nth-child(odd){color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85em;word-break:break-all}
+.log li{margin:.25rem 0}
+.log time{font-family:ui-monospace,Menlo,monospace;font-size:.82em;color:var(--muted);margin-right:.5em}
+footer{margin-top:3rem;color:var(--muted);font-size:.88rem}
+@media (max-width:560px){ .steps td:first-child{width:auto} .kv{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<main>
+
+<h1>An independent check of the Lean proof of the extended Riemann hypothesis in openai/math</h1>
+<p class="sub">Checking the Lean 4 formalization released by OpenAI on 12 December 2026 (repository <a href="https://github.com/openai/math">openai/math</a>, family 384). The check is in progress; this page reports only our own runs. Last updated 2026-12-12 20:55 UTC.</p>
+<p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/openai-erh-lean-check">GitHub repository</a> (scripts, logs and the source of this page) &middot; our earlier check of the Alp&ouml;ge&ndash;Claude proof: <a href="https://mrubinst.github.io/grh-lean-verification/">grh-lean-verification</a></p>
+
+<div class="box status">
+  <span class="badge wait">In progress</span>
+  <div>
+    <strong>Where things stand.</strong> The source is fetched, the statements are read, and the static scan is done. The proof of the five theorems uses 1083 modules on top of Mathlib; they are being compiled now. Nothing has been certified yet.
+    <div class="bar" aria-label="progress"><span style="width:20.2%"></span></div>
+    <div style="font-size:.9rem;color:var(--muted)">Compiled so far: 219 of 1083 modules (at 2026-12-12 20:55 UTC).</div>
+  </div>
+</div>
+
+<h2>Checklist</h2>
+<table class="steps">
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Source fetched from the public repository</div>
+<div class="how"><code>git clone --depth 1 https://github.com/openai/math</code> on 12 December 2026, 20:49 UTC: commit <span class="mono">0a7d702ba75db81ba09de7600adeefcd637588c1</span> (the merge of the 12 December release). The Lean directory has 211642 <code>.lean</code> files.</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">The theorem statements say what they should</div>
+<div class="how">Read by hand; see <a href="#statements">below</a>. RH is Mathlib's own <code>RiemannHypothesis</code>. The ERH statement quantifies over every holomorphic continuation of Mathlib's Dedekind zeta series.</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Which modules the proof uses</div>
+<div class="how">1083 modules, about 200,000 lines, importing only Mathlib and Lean (<a href="#scope">details</a>). The longest import chain has 32 modules.</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">The dependencies are genuine upstream releases</div>
+<div class="how">Lean <code>v4.34.1</code> from the official release server. Mathlib at the pinned commit <span class="mono">d13f23b7</span>, cloned from <code>leanprover-community/mathlib4</code>; the revisions of its eight dependencies in the repository's manifest are compared with Mathlib's own manifest (result in the stage log).</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Static scan for unproved assumptions and kernel bypasses</div>
+<div class="how">In the 1083 files: no <code>axiom</code>, <code>admit</code>, <code>native_decide</code>, <code>implemented_by</code>, <code>extern</code>, <code>unsafe</code>, <code>ofReduceBool</code>, <code>run_cmd</code>, <code>initialize</code>, <code>addDecl</code>, <code>csimp</code>, <code>#eval</code> or <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in the two challenge files, where it stands for the proofs to be supplied. There is one <code>opaque</code> constant with a body (<code>Tensor/Diagonal/BoundCore.lean</code>), which the kernel checks like a definition, and five files define tactics (<code>compare_logs</code>, <code>pulse_bound</code>, <code>diag_bound</code>, <code>generic_point</code>, <code>scl</code>); tactics only produce terms that the kernel then checks. A text scan is a first filter. The authoritative checks are the rows below.</div></td></tr>
+<tr><td><span class="badge wait">Running</span></td><td><div class="what">Compile the 1083 modules</div>
+<div class="how"><code>lake build</code> with Lean v4.34.1 against Mathlib's prebuilt cache. Compiled so far: 219 of 1083.</div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what"><code>#print axioms</code> for the five theorems</div>
+<div class="how">Each must depend only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
+<div class="how">For each of the 1083 modules, load its imports and re-add every declaration it defines through the Lean kernel. This does not depend on how the compiled files were produced.</div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what">Comparator</div>
+<div class="how">The <a href="https://github.com/leanprover/comparator">comparator</a> exports each theorem with everything it depends on, checks that the statement proved is the statement in the challenge file, that no axiom beyond the three is used, and runs the Lean kernel on the export. We run it on the two configuration files shipped in the repository.</div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what">Independent kernels on the export</div>
+<div class="how">The same export checked by kernels written independently of Lean's (nanoda, in Rust, and others as available for this Lean version).</div></td></tr>
+</table>
+
+<h2 id="statements">What exactly is claimed</h2>
+<p>The repository <a href="https://github.com/openai/math">openai/math</a> (family 384, added 12 December 2026) contains a 145-page manuscript, <em>The extended Riemann hypothesis for Dedekind zeta functions</em>, and a Lean 4 development. Its file <code>lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean</code> states three theorems with <code>sorry</code> in place of proofs, and <code>lean/OAI/NumberTheory/ExtendedRiemannHypothesis/</code> is said to prove them:</p>
+<pre><code>theorem riemannHypothesis : RiemannHypothesis
+
+theorem generalized_riemann_hypothesis (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+    (hχ : χ.IsPrimitive) (s : ℂ) (hs : χ.LFunction s = 0)
+    (hs_nontrivial : s ∉ Int.cast '' trivialZeros χ) :
+    s.re = 1 / 2
+
+def IsDedekindZeta (K : Type*) [Field K] [NumberField K] (Z : ℂ → ℂ) : Prop :=
+  DifferentiableOn ℂ Z {1}ᶜ ∧ ∀ s : ℂ, 1 &lt; s.re → Z s = NumberField.dedekindZeta K s
+
+def ExtendedRiemannHypothesis (K : Type*) [Field K] [NumberField K] : Prop :=
+  ∀ Z : ℂ → ℂ, IsDedekindZeta K Z → ∀ s : ℂ, 0 &lt; s.re → s.re &lt; 1 → Z s = 0 → s.re = 1 / 2
+
+theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :
+    ExtendedRiemannHypothesis K</code></pre>
+<p><code>RiemannHypothesis</code> is Mathlib's definition: every zero of ζ other than −2, −4, … and other than the placeholder point <code>s = 1</code> has real part ½. The second statement is the same for the L-function of a primitive Dirichlet character, with its trivial zeros removed. The third says: for every number field K, every function that is holomorphic away from 1 and equals the Dedekind zeta series of K for Re s &gt; 1 has all its zeros in 0 &lt; Re s &lt; 1 on the line Re s = ½. (Mathlib's <code>dedekindZeta</code> is only the series, so the statement speaks about any continuation. Such a continuation is unique where it exists.)</p>
+<p>A second file, <code>ComparatorChallenges/HeckeArtin.lean</code>, states two further theorems: for finite-order Hecke characters and for Artin representations of finite Galois groups of number fields, an L-function with the stated Euler product exists whose zeros (and, for Artin, poles) in the open strip lie on the line. We check these two as well.</p>
+<p>The theorems have no hypotheses. The file is, by its header, a modified copy of a file from the Formal Conjectures project. Reading the statements is a human task; what the machine checks is that the proofs establish <em>these</em> statements from the three standard axioms.</p>
+
+<h2 id="scope">What we build, and why only part of the repository</h2>
+<p>The Lean directory of the repository holds 211642 files for several hundred results. The five theorems above depend on only <strong>1083 of its modules</strong> (about 200,000 lines), and these import nothing outside Mathlib and Lean. We found this set by following <code>import</code> lines from the two challenge files and the two solution files (<a href="scripts/closure.py">closure.py</a>; list: <a href="erh.modules">erh.modules</a>; SHA-256 of each file: <a href="SHA256SUMS.sources">SHA256SUMS.sources</a>).</p>
+<p>The repository's own <code>lakefile.lean</code> declares 35 further dependencies needed by other results, and it clones and patches them when Lake starts. None is imported by the modules checked here. So the check runs in a workspace that contains the 1083 source files, copied unchanged, with the same package name, the same compiler option (<code>autoImplicit false</code>), the same Lean version, and Mathlib and its eight dependencies at the commits pinned in the repository's <code>lake-manifest.json</code> (<a href="scripts/setup.sh">setup.sh</a>). Kernel results do not depend on this choice: the kernel sees only the declarations.</p>
+<div class="kv">
+<div>Repository commit</div><div class="mono">0a7d702ba75db81ba09de7600adeefcd637588c1</div>
+<div>Lean</div><div><code>leanprover/lean4:v4.34.1</code> (as pinned)</div>
+<div>Mathlib</div><div class="mono">d13f23b723b8a846827a245b89c10fc7d3f11612 (as pinned), prebuilt files from Mathlib's cache</div>
+<div>Hardware</div><div>A university compute server (160 cores, 754 GB), local disk, shared with other jobs</div>
+<div>Tools</div><div>comparator v4.34.0 and lean4export <span class="mono">076e8e57</span> (the commit that comparator release pins), both compiled by us with Lean v4.34.1; landrun <span class="mono">573aa72</span></div>
+</div>
+
+<h2>What a successful check will and won't mean</h2>
+<p>If the build succeeds, the axioms are the standard three, and the kernels accept, then the five statements above are proved in Lean, on the assumptions that the Lean kernel is sound and that Mathlib's definitions (ζ, Dirichlet L-functions, the Dedekind zeta series, number fields) mean what they should. It would say nothing about the other results in the repository, and nothing about the manuscript beyond the fact that its main theorem is true.</p>
+<p>If a step fails, we report the failure and its cause as found. A failure of our build can come from our setup and need not be a defect in the proof.</p>
+
+
+<h2>Log</h2>
+<ul class="log" id="log">
+<li><time>2026-12-12 20:54 UTC</time>The first download of Mathlib's cache failed while unpacking (our limit on open files was too low). Raised the limit and started again; the build follows.</li>
+<li><time>2026-12-12 20:53 UTC</time>comparator v4.34.0, lean4export and landrun compiled with the pinned Lean v4.34.1.</li>
+<li><time>2026-12-12 20:51 UTC</time>Import closure computed: the five theorems use 1,083 modules of the repository, importing only Mathlib and Lean. Static scan of these files done.</li>
+<li><time>2026-12-12 20:49 UTC</time>Repository cloned (commit <span class="mono">0a7d702b</span>); Lean v4.34.1 installed.</li>
+</ul>
+
+<h2 id="raw">Stage log from the build machine</h2>
+<p>Written by our scripts as each stage starts and ends (times in UTC).</p>
+<pre><code>2026-12-12T20:47:35Z cpu152 fetch begin (git clone --depth 1 https://github.com/openai/math, main)
+2026-12-12T20:49:04Z cpu152 fetch ok commit=0a7d702ba75db81ba09de7600adeefcd637588c1 date=2026-12-12T09:28:30-08:00 lean_files=211642 size=4.3G
+2026-12-12T20:49:04Z cpu152 toolchain leanprover/lean4:v4.34.1 install begin
+2026-12-12T20:50:02Z cpu152 toolchain rc=0 bin: cadical clang lake ld.lld lean leanc leanchecker leanir leanmake leantar llvm-ar 
+2026-12-12T20:50:02Z cpu152 fetch finished
+2026-12-12T20:50:50Z cpu152 workspace: 1083 source files copied, sha256 equal to the clone
+2026-12-12T20:50:50Z cpu152 manifest: Mathlib and its 8 dependencies, revisions taken from the project manifest
+2026-12-12T20:50:50Z cpu152 cache_get begin
+2026-12-12T20:51:33Z cpu152 tools begin
+2026-12-12T20:52:29Z cpu152 comparator v4.34.0 (d03acab) built with v4.34.1 rc=0
+2026-12-12T20:52:42Z cpu152 lean4export 076e8e57 (the commit comparator v4.34.0 pins) built with v4.34.1 rc=0
+2026-12-12T20:53:02Z cpu152 cache_get FAILED
+2026-12-12T20:53:21Z cpu152 landrun (573aa72) go build rc=0
+2026-12-12T20:53:22Z cpu152 tools finished: comparator landrun lean4export 
+2026-12-12T20:53:56Z cpu152 cache_get retry (first attempt ran out of file descriptors while unpacking; limit raised to 1048576)
+2026-12-12T20:54:19Z cpu152 cache_get ok
+2026-12-12T20:54:19Z cpu152 manifest check: revisions of the Mathlib dependencies are equal to those in Mathlib own manifest
+2026-12-12T20:54:19Z cpu152 build begin modules=1083 lean=Lean (version 4.34.1 mathlib=d13f23b723
+</code></pre>
+
+<footer>
+The checks are run by Claude Code (an AI agent) on the account owner's university compute allocation; every result here comes from our own runs. Source of this page: <a href="https://github.com/mrubinst/openai-erh-lean-check">github.com/mrubinst/openai-erh-lean-check</a>.
+</footer>
+</main>
+</body>
+</html>

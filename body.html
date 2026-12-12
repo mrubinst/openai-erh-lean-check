@@ -1,0 +1,35 @@
+<h2 id="statements">What exactly is claimed</h2>
+<p>The repository <a href="https://github.com/openai/math">openai/math</a> (family 384, added 12 December 2026) contains a 145-page manuscript, <em>The extended Riemann hypothesis for Dedekind zeta functions</em>, and a Lean 4 development. Its file <code>lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean</code> states three theorems with <code>sorry</code> in place of proofs, and <code>lean/OAI/NumberTheory/ExtendedRiemannHypothesis/</code> is said to prove them:</p>
+<pre><code>theorem riemannHypothesis : RiemannHypothesis
+
+theorem generalized_riemann_hypothesis (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+    (hχ : χ.IsPrimitive) (s : ℂ) (hs : χ.LFunction s = 0)
+    (hs_nontrivial : s ∉ Int.cast '' trivialZeros χ) :
+    s.re = 1 / 2
+
+def IsDedekindZeta (K : Type*) [Field K] [NumberField K] (Z : ℂ → ℂ) : Prop :=
+  DifferentiableOn ℂ Z {1}ᶜ ∧ ∀ s : ℂ, 1 &lt; s.re → Z s = NumberField.dedekindZeta K s
+
+def ExtendedRiemannHypothesis (K : Type*) [Field K] [NumberField K] : Prop :=
+  ∀ Z : ℂ → ℂ, IsDedekindZeta K Z → ∀ s : ℂ, 0 &lt; s.re → s.re &lt; 1 → Z s = 0 → s.re = 1 / 2
+
+theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :
+    ExtendedRiemannHypothesis K</code></pre>
+<p><code>RiemannHypothesis</code> is Mathlib's definition: every zero of ζ other than −2, −4, … and other than the placeholder point <code>s = 1</code> has real part ½. The second statement is the same for the L-function of a primitive Dirichlet character, with its trivial zeros removed. The third says: for every number field K, every function that is holomorphic away from 1 and equals the Dedekind zeta series of K for Re s &gt; 1 has all its zeros in 0 &lt; Re s &lt; 1 on the line Re s = ½. (Mathlib's <code>dedekindZeta</code> is only the series, so the statement speaks about any continuation. Such a continuation is unique where it exists.)</p>
+<p>A second file, <code>ComparatorChallenges/HeckeArtin.lean</code>, states two further theorems: for finite-order Hecke characters and for Artin representations of finite Galois groups of number fields, an L-function with the stated Euler product exists whose zeros (and, for Artin, poles) in the open strip lie on the line. We check these two as well.</p>
+<p>The theorems have no hypotheses. The file is, by its header, a modified copy of a file from the Formal Conjectures project. Reading the statements is a human task; what the machine checks is that the proofs establish <em>these</em> statements from the three standard axioms.</p>
+
+<h2 id="scope">What we build, and why only part of the repository</h2>
+<p>The Lean directory of the repository holds {{lean_files}} files for several hundred results. The five theorems above depend on only <strong>{{total}} of its modules</strong> (about 200,000 lines), and these import nothing outside Mathlib and Lean. We found this set by following <code>import</code> lines from the two challenge files and the two solution files (<a href="scripts/closure.py">closure.py</a>; list: <a href="erh.modules">erh.modules</a>; SHA-256 of each file: <a href="SHA256SUMS.sources">SHA256SUMS.sources</a>).</p>
+<p>The repository's own <code>lakefile.lean</code> declares 35 further dependencies needed by other results, and it clones and patches them when Lake starts. None is imported by the modules checked here. So the check runs in a workspace that contains the {{total}} source files, copied unchanged, with the same package name, the same compiler option (<code>autoImplicit false</code>), the same Lean version, and Mathlib and its eight dependencies at the commits pinned in the repository's <code>lake-manifest.json</code> (<a href="scripts/setup.sh">setup.sh</a>). Kernel results do not depend on this choice: the kernel sees only the declarations.</p>
+<div class="kv">
+<div>Repository commit</div><div class="mono">{{commit}}</div>
+<div>Lean</div><div><code>leanprover/lean4:v4.34.1</code> (as pinned)</div>
+<div>Mathlib</div><div class="mono">d13f23b723b8a846827a245b89c10fc7d3f11612 (as pinned), prebuilt files from Mathlib's cache</div>
+<div>Hardware</div><div>A university compute server (160 cores, 754 GB), local disk, shared with other jobs</div>
+<div>Tools</div><div>comparator v4.34.0 and lean4export <span class="mono">076e8e57</span> (the commit that comparator release pins), both compiled by us with Lean v4.34.1; landrun <span class="mono">573aa72</span></div>
+</div>
+
+<h2>What a successful check will and won't mean</h2>
+<p>If the build succeeds, the axioms are the standard three, and the kernels accept, then the five statements above are proved in Lean, on the assumptions that the Lean kernel is sound and that Mathlib's definitions (ζ, Dirichlet L-functions, the Dedekind zeta series, number fields) mean what they should. It would say nothing about the other results in the repository, and nothing about the manuscript beyond the fact that its main theorem is true.</p>
+<p>If a step fails, we report the failure and its cause as found. A failure of our build can come from our setup and need not be a defect in the proof.</p>
