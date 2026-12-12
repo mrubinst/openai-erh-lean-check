@@ -8,7 +8,7 @@
   "wait",
   "In progress"
  ],
- "where": "All {{total}} modules compile with no errors; <code>#print axioms</code> reports only the three standard axioms; the kernel replay accepted every module; <strong>the comparator accepted the proofs of RH, GRH and ERH (&ldquo;Your solution is okay!&rdquo;)</strong>; and the independent kernels nanoda, con-ron and con-leche accepted the exported proof. Still running: the comparator on the second configuration (Hecke and Artin <i>L</i>-functions), the Lean kernel and its paranoid build on the export, and lean4lean.",
+ "where": "All {{total}} modules compile with no errors; <code>#print axioms</code> reports only the three standard axioms; the kernel replay accepted every module; <strong>the comparator accepted the proofs of RH, GRH and ERH (&ldquo;Your solution is okay!&rdquo;)</strong>; and five checkers accepted the exported proof: nanoda, con-ron, con-leche, the Lean kernel, and the paranoid build of the Lean kernel. Still running: the comparator on the second configuration (Hecke and Artin <i>L</i>-functions), and lean4lean, which replays all of Mathlib and will take some hours.",
  "pct": null,
  "note": "Comparator: RH/GRH/ERH {{cmp_ExtendedRiemannHypothesis}}; Hecke/Artin {{cmp_HeckeArtin}}. Last update {{now}}.",
  "checklist": [
@@ -64,6 +64,10 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-12 21:28 UTC",
+   "text": "On the export: the Lean kernel (<code>leanchecker --from-export</code>) passed in 10 min 1 s and its paranoid build (<code>leanchecker-paranoid</code>) in 11 min 45 s. Five of the six checkers have now accepted the export; lean4lean (the build for Lean 4.34) is still running."
+  },
   {
    "t": "2026-12-12 21:21 UTC",
    "text": "Comparator on <code>ExtendedRiemannHypothesis.json</code> (the theorems <code>riemannHypothesis</code>, <code>generalized_riemann_hypothesis</code>, <code>extended_riemann_hypothesis</code>) finished after 19 min 29 s, inside the landrun sandbox: &ldquo;Lean default kernel accepts the solution. Your solution is okay!&rdquo; Log: <a href=\"comparator.ExtendedRiemannHypothesis.log\">comparator.ExtendedRiemannHypothesis.log</a>. Comparator on <code>HeckeArtin.json</code> started."
