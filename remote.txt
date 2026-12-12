@@ -1,10 +1,10 @@
 commit=0a7d702ba75db81ba09de7600adeefcd637588c1
 total=1083
-built=363
+built=430
 build_errors=0
 replay_ok=0
 replay_bad=0
-load=124.91
+load=124.98
 now=2026-12-12 20:55 UTC
 lean_files=211642
 --- axioms
