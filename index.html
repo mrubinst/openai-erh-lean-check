@@ -58,15 +58,15 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <main>
 
 <h1>An independent check of the Lean proof of the extended Riemann hypothesis in openai/math</h1>
-<p class="sub">Checking the Lean 4 formalization released by OpenAI on 12 December 2026 (repository <a href="https://github.com/openai/math">openai/math</a>, family 384). The check is in progress; this page reports only our own runs. Last updated 2026-12-12 21:22 UTC.</p>
+<p class="sub">Checking the Lean 4 formalization released by OpenAI on 12 December 2026 (repository <a href="https://github.com/openai/math">openai/math</a>, family 384). The check is in progress; this page reports only our own runs. Last updated 2026-12-12 21:23 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/openai-erh-lean-check">GitHub repository</a> (scripts, logs and the source of this page) &middot; our earlier check of the Alp&ouml;ge&ndash;Claude proof: <a href="https://mrubinst.github.io/grh-lean-verification/">grh-lean-verification</a></p>
 
 <div class="box status">
   <span class="badge wait">In progress</span>
   <div>
-    <strong>Where things stand.</strong> All 1083 modules compile with no errors; <code>#print axioms</code> reports only the three standard axioms; the kernel replay accepted every module; and the independent kernels nanoda, con-ron and con-leche accepted the exported proof. Still running: the comparator and two more kernels. One checker (lean4lean) could not be run in the version at hand and is being rebuilt.
+    <strong>Where things stand.</strong> All 1083 modules compile with no errors; <code>#print axioms</code> reports only the three standard axioms; the kernel replay accepted every module; <strong>the comparator accepted the proofs of RH, GRH and ERH (&ldquo;Your solution is okay!&rdquo;)</strong>; and the independent kernels nanoda, con-ron and con-leche accepted the exported proof. Still running: the comparator on the second configuration (Hecke and Artin <i>L</i>-functions), the Lean kernel and its paranoid build on the export, and lean4lean.
     
-    <div style="font-size:.9rem;color:var(--muted)">Comparator: passed. Last update 2026-12-12 21:22 UTC.</div>
+    <div style="font-size:.9rem;color:var(--muted)">Comparator: RH/GRH/ERH passed; Hecke/Artin running since 21:21 UTC. Last update 2026-12-12 21:23 UTC.</div>
   </div>
 </div>
 
@@ -133,6 +133,7 @@ theorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :
 
 <h2>Log</h2>
 <ul class="log" id="log">
+<li><time>2026-12-12 21:21 UTC</time>Comparator on <code>ExtendedRiemannHypothesis.json</code> (the theorems <code>riemannHypothesis</code>, <code>generalized_riemann_hypothesis</code>, <code>extended_riemann_hypothesis</code>) finished after 19 min 29 s, inside the landrun sandbox: &ldquo;Lean default kernel accepts the solution. Your solution is okay!&rdquo; Log: <a href="comparator.ExtendedRiemannHypothesis.log">comparator.ExtendedRiemannHypothesis.log</a>. Comparator on <code>HeckeArtin.json</code> started.</li>
 <li><time>2026-12-12 21:22 UTC</time>lean4lean for Lean 4.34 (commit 0048ed71) built and started, replaying the final module and all its imports from scratch.</li>
 <li><time>2026-12-12 21:18 UTC</time>Independent kernels on the export: con-ron passed (43 s, 133,158 declarations), nanoda passed (60 s), con-leche passed (94 s). lean4lean (the v4.35.0 build) stopped with &ldquo;unknown constant <code>Decidable.intro</code>&rdquo;: a version mismatch between that build and Lean 4.34, not a finding about the proof. Building lean4lean for Lean 4.34.</li>
 <li><time>2026-12-12 21:16 UTC</time>Kernel replay finished: 1,083 of 1,083 modules accepted. Export of the six theorems written (25.8 million lines, 1.4 GB).</li>

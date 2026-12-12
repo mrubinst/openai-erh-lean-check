@@ -8,9 +8,9 @@
   "wait",
   "In progress"
  ],
- "where": "All {{total}} modules compile with no errors; <code>#print axioms</code> reports only the three standard axioms; the kernel replay accepted every module; and the independent kernels nanoda, con-ron and con-leche accepted the exported proof. Still running: the comparator and two more kernels. One checker (lean4lean) could not be run in the version at hand and is being rebuilt.",
+ "where": "All {{total}} modules compile with no errors; <code>#print axioms</code> reports only the three standard axioms; the kernel replay accepted every module; <strong>the comparator accepted the proofs of RH, GRH and ERH (&ldquo;Your solution is okay!&rdquo;)</strong>; and the independent kernels nanoda, con-ron and con-leche accepted the exported proof. Still running: the comparator on the second configuration (Hecke and Artin <i>L</i>-functions), the Lean kernel and its paranoid build on the export, and lean4lean.",
  "pct": null,
- "note": "Comparator: {{cmp_ExtendedRiemannHypothesis}}. Last update {{now}}.",
+ "note": "Comparator: RH/GRH/ERH {{cmp_ExtendedRiemannHypothesis}}; Hecke/Artin {{cmp_HeckeArtin}}. Last update {{now}}.",
  "checklist": [
   {
    "status": "done",
@@ -64,6 +64,10 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-12 21:21 UTC",
+   "text": "Comparator on <code>ExtendedRiemannHypothesis.json</code> (the theorems <code>riemannHypothesis</code>, <code>generalized_riemann_hypothesis</code>, <code>extended_riemann_hypothesis</code>) finished after 19 min 29 s, inside the landrun sandbox: &ldquo;Lean default kernel accepts the solution. Your solution is okay!&rdquo; Log: <a href=\"comparator.ExtendedRiemannHypothesis.log\">comparator.ExtendedRiemannHypothesis.log</a>. Comparator on <code>HeckeArtin.json</code> started."
+  },
   {
    "t": "2026-12-12 21:22 UTC",
    "text": "lean4lean for Lean 4.34 (commit 0048ed71) built and started, replaying the final module and all its imports from scratch."
