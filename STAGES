@@ -40,3 +40,6 @@
 2026-12-12T21:21:28Z cpu152 comparator ExtendedRiemannHypothesis ok: Your solution is okay!
 2026-12-12T21:21:28Z cpu152 comparator HeckeArtin begin (lake env comparator ComparatorChallenges/HeckeArtin.json; sandbox: landrun)
 2026-12-12T21:21:32Z cpu152 kernel lean4lean34 begin (lean4lean --fresh OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures)
+2026-12-12T21:26:50Z cpu152 kernel lean ok 601s
+2026-12-12T21:28:34Z cpu152 kernel paranoid ok 705s
+2026-12-12T21:28:34Z cpu152 kernels finished
