@@ -6,3 +6,7 @@ Build completed successfully (8924 jobs).
 Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction, OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.HeckeArtin
 Building OAI.NumberTheory.ExtendedRiemannHypothesis.Main
 Build completed successfully (10003 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction, OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.NumberTheory.ExtendedRiemannHypothesis.Main
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

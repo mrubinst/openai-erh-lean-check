@@ -4,8 +4,8 @@ built=1083
 build_errors=0
 replay_ok=1083
 replay_bad=0
-load=4.37
-now=2026-12-12 21:32 UTC
+load=3.42
+now=2026-12-12 21:35 UTC
 lean_files=211642
 k_lean=passed (601 s)
 k_paranoid=passed (705 s)
@@ -15,7 +15,7 @@ k_nanoda=passed (60 s)
 k_conleche=passed (94 s)
 k_conron=passed (43 s)
 cmp_ExtendedRiemannHypothesis=passed
-cmp_HeckeArtin=running since 21:21 UTC
+cmp_HeckeArtin=passed
 --- axioms
 'OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis' depends on axioms: [propext,
  Classical.choice,
@@ -96,3 +96,5 @@ ExtendedRiemannHypothesis.dedekindZeta_criticalLine : ∀ (K : Type) [inst : Fie
 2026-12-12T21:26:50Z cpu152 kernel lean ok 601s
 2026-12-12T21:28:34Z cpu152 kernel paranoid ok 705s
 2026-12-12T21:28:34Z cpu152 kernels finished
+2026-12-12T21:32:29Z cpu152 comparator HeckeArtin ok: Your solution is okay!
+2026-12-12T21:32:29Z cpu152 comparator finished
