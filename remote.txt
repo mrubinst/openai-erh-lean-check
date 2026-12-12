@@ -1,11 +1,11 @@
 commit=0a7d702ba75db81ba09de7600adeefcd637588c1
 total=1083
-built=563
+built=1064
 build_errors=0
 replay_ok=0
 replay_bad=0
-load=127.99
-now=2026-12-12 20:55 UTC
+load=82.25
+now=2026-12-12 20:58 UTC
 lean_files=211642
 --- axioms
 --- stages
